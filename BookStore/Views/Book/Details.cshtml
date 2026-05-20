@@ -1,0 +1,68 @@
+﻿@model BookStore.Models.Book
+
+@{
+    ViewData["Title"] = "Chi tiết: " + Model.Title;
+}
+
+<div class="container mt-5">
+    <div class="card shadow-sm p-4">
+        <div class="row">
+            <div class="col-md-5 text-center border-end">
+                <img src="~/images/@(string.IsNullOrEmpty(Model.Image) ? "default.jpg" : Model.Image)"
+                     class="img-fluid rounded" alt="@Model.Title" style="max-height: 400px; object-fit: contain;">
+            </div>
+
+            <div class="col-md-7 ps-4">
+                <h2 class="fw-bold text-dark">@Model.Title</h2>
+
+                <div class="mt-2 mb-3">
+                    <span class="text-muted me-3">Tác giả: <strong class="text-primary">@Model.Author</strong></span>
+                    <span class="text-muted">Chủ đề: <strong class="text-success">@Model.Category?.CategoryName</strong></span>
+                </div>
+
+                <div class="p-3 bg-light rounded my-3">
+                    <h3 class="text-danger fw-bold mb-0">@string.Format("{0:N0}", Model.Price) đ</h3>
+                </div>
+
+                <div class="my-4">
+                    <h5>Mô tả sản phẩm:</h5>
+                    <p class="text-secondary" style="text-align: justify; line-height: 1.6;">@Model.Description</p>
+                </div>
+
+                <div class="d-flex align-items-center my-4">
+                    <span class="me-3 fw-bold">Số lượng:</span>
+                    <div class="input-group" style="width: 130px;">
+                        <button class="btn btn-outline-secondary" type="button" onclick="giamSoLuong()">-</button>
+                        <input type="text" id="soluong" class="form-control text-center fw-bold" value="1" readonly>
+                        <button class="btn btn-outline-secondary" type="button" onclick="tangSoLuong()">+</button>
+                    </div>
+                </div>
+
+                <div class="d-grid gap-2 d-md-flex mt-4">
+                    <button class="btn btn-outline-danger btn-lg px-4 fw-bold" style="border-width: 2px;">
+                        <i class="bi bi-cart-plus"></i> Thêm Vào Giỏ Hàng
+                    </button>
+                    <button class="btn btn-danger btn-lg px-5 fw-bold">Mua Ngay</button>
+                </div>
+
+                <div class="mt-4 border-top pt-3">
+                    <a asp-action="Index" class="btn btn-secondary btn-sm">Quay lại trang chủ</a>
+                    <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning btn-sm text-white ms-2">Chỉnh sửa thông tin</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function tangSoLuong() {
+        var input = document.getElementById("soluong");
+        input.value = parseInt(input.value) + 1;
+    }
+    function giamSoLuong() {
+        var input = document.getElementById("soluong");
+        if(parseInt(input.value) > 1) {
+            input.value = parseInt(input.value) - 1;
+        }
+    }
+</script>

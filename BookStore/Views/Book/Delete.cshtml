@@ -1,0 +1,25 @@
+﻿@model BookStore.Models.Book
+
+@{
+    ViewData["Title"] = "Xác nhận xóa sách";
+}
+
+<div class="container mt-4" style="max-width: 500px;">
+    <div class="card border-danger shadow-sm p-4">
+        <h3 class="text-danger mb-3 text-center">Cảnh báo xóa sách</h3>
+        <p class="text-center text-muted">Bạn có chắc chắn muốn xóa cuốn sách này ra khỏi hệ thống không? Hành động này không thể hoàn tác.</p>
+
+        <div class="text-center bg-light p-3 rounded my-3">
+            <h5 class="fw-bold mb-1">@Model.Title</h5>
+            <span class="text-muted small">Tác giả: @Model.Author</span>
+        </div>
+
+        <form asp-action="Delete">
+            <input type="hidden" asp-for="Id" />
+            <div class="d-flex justify-content-between mt-3">
+                <a asp-action="Index" class="btn btn-secondary">Hủy, không xóa</a>
+                <button type="submit" class="btn btn-danger px-4">Xác nhận xóa</button>
+            </div>
+        </form>
+    </div>
+</div>
